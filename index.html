@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none';">
+    <title>EyeTrain — 3D Offline Vision Training &amp; Diagnostics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-lighting="balanced">
+    <!-- Auto-Illumination Tint Overlay -->
+    <div id="illumination-overlay" aria-hidden="true"></div>
+
+    <!-- Fixed 3D Eye & Star Cluster Background Canvas (100% Offline, Pure JS 3D Projection) -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Minimal Floating Navigation -->
+    <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="#top" class="nav-brand">
+            <span class="nav-brand-dot"></span>
+            <span>EYETRAIN</span>
+        </a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#guide">How to Use</a>
+            <a href="#opensource">Open Source</a>
+            <a href="#training">Training Tools</a>
+            <a href="#diagnostics">Vision Tester</a>
+        </div>
+        <div class="nav-lighting" title="Auto-adjusts illumination during exercises">
+            <label for="lighting-mode" class="sr-only">Illumination Mode</label>
+            <select id="lighting-mode" class="lighting-select">
+                <option value="auto">Illumination: Auto</option>
+                <option value="balanced">Balanced Dark</option>
+                <option value="warm">Warm Soothing</option>
+                <option value="night">Low-Glare Night</option>
+                <option value="crisp">High Contrast</option>
+            </select>
+        </div>
+    </nav>
+
+    <main id="top" class="app-container">
+        <!-- HERO SECTION -->
+        <header class="hero-section">
+            <div class="hero-badge">100% Offline &bull; Zero Tracking &bull; Open Source</div>
+            <h1 class="hero-title">
+                Focus Together.<br>
+                <span class="gradient-text">See Beyond Drift.</span>
+            </h1>
+            <p class="hero-subtitle">
+                A soothing, research-informed 3D local application built to train extraocular muscle coordination,
+                support binocular alignment, and screen refractive vision patterns — completely privately on your device.
+            </p>
+            <div class="hero-actions">
+                <a href="#training" class="btn btn-primary">Launch Training Tools</a>
+                <a href="#diagnostics" class="btn btn-secondary">Take Vision Test</a>
+            </div>
+            <div class="hero-metrics">
+                <div class="metric">
+                    <span class="metric-value">6</span>
+                    <span class="metric-label">Targeted Eye Exercises</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">4</span>
+                    <span class="metric-label">Digital Vision Tests</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">0</span>
+                    <span class="metric-label">External API Calls</span>
+                </div>
+            </div>
+            <div class="scroll-indicator" aria-hidden="true">
+                <span>Scroll to rotate &amp; explore</span>
+                <div class="scroll-line"></div>
+            </div>
+        </header>
+
+        <!-- INTRODUCTION & PURPOSE -->
+        <section id="about" class="content-section">
+            <div class="section-header">
+                <span class="section-tag">Introduction &amp; Purpose</span>
+                <h2>Why EyeTrain Exists</h2>
+                <p class="section-desc">
+                    Millions of people experience eye misalignment (strabismus), convergence insufficiency, or binocular
+                    tracking fatigue — where one eye struggles to lock onto the same target as the other.
+                </p>
+            </div>
+            <div class="info-grid">
+                <article class="glass-card">
+                    <h3>The Main Purpose</h3>
+                    <p>
+                        EyeTrain turns clinically recognized extraocular muscle exercises into calm, guided digital
+                        sessions. By smoothly guiding gaze inward (convergence), outward (divergence), across trajectories
+                        (pursuits &amp; saccades), and across focal depths, it helps users practice consistent eye teaming.
+                    </p>
+                </article>
+                <article class="glass-card">
+                    <h3>Built By</h3>
+                    <p>
+                        <strong class="highlight">Built By - Jishan Ahmed ( A.k.a Aaron / Lyren )</strong> — created
+                        with a focus on accessibility, privacy-by-design, and calm visual ergonomics so anyone can
+                        practice eye training comfortably from a personal computer without subscriptions or cloud accounts.
+                    </p>
+                </article>
+                <article class="glass-card">
+                    <h3>What Makes It Unique</h3>
+                    <p>
+                        Unlike ad-heavy apps or cloud-connected tools, EyeTrain runs straight from a local HTML file,
+                        pairs a 3D blinking eye &amp; starfield background with soothing auto-adjusting illumination,
+                        and enforces a strict Content Security Policy with zero external network connections.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- HOW TO USE & SAFETY -->
+        <section id="guide" class="content-section">
+            <div class="section-header">
+                <span class="section-tag">How To Use</span>
+                <h2>Simple Daily Protocol</h2>
+                <p class="section-desc">Sit comfortably about 50–60 cm (20–24 inches) from your screen in a softly lit room.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <h3>Baseline Screening</h3>
+                    <p>Scroll to the Vision Tester below and complete the Acuity, Contrast, Color, and Astigmatism checks to record your current observations.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <h3>Choose An Exercise</h3>
+                    <p>Start with 1–2 minutes of Smooth Pursuit or Convergence Training at gentle speed. Pause if you feel strain, headache, or worsening double vision.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <h3>Auto-Adjusted Lighting</h3>
+                    <p>Keep Illumination set to <strong>Auto</strong> so EyeTrain gently shifts screen warmth and contrast between exercises to reduce glare and fatigue.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">04</div>
+                    <h3>Track Locally</h3>
+                    <p>Your completed sessions and screening summaries are saved only in your browser's local storage — never uploaded, never shared.</p>
+                </div>
+            </div>
+            <div class="disclaimer-banner" role="note">
+                <strong>Medical Notice:</strong> EyeTrain is an educational and self-practice wellness tool, not a medical device or clinical diagnosis. Always consult a qualified optometrist or ophthalmologist for persistent misalignment, sudden vision loss, pain, or diplopia.
+            </div>
+        </section>
+
+        <!-- OPEN SOURCE & SECURITY -->
+        <section id="opensource" class="content-section">
+            <div class="section-header">
+                <span class="section-tag">Open Source &amp; Security</span>
+                <h2>Private By Construction</h2>
+            </div>
+            <div class="info-grid two-col">
+                <article class="glass-card">
+                    <h3>Serving Open Source &amp; Communities</h3>
+                    <p>
+                        Eye care and vision therapy tools are often locked behind expensive clinical subscriptions.
+                        EyeTrain is built as a clean, transparent, dependency-free local web app that developers,
+                        educators, and communities can inspect, translate, customize, and share freely.
+                    </p>
+                </article>
+                <article class="glass-card">
+                    <h3>Zero Exposure Risk</h3>
+                    <ul class="check-list">
+                        <li>No API keys, tokens, or secrets embedded anywhere in the code.</li>
+                        <li><code>connect-src 'none'</code> Content Security Policy blocks outbound requests.</li>
+                        <li>No external CDNs or telemetry scripts required — works 100% offline.</li>
+                        <li>All progress stays inside your local browser via <code>localStorage</code>.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- TRAINING TOOLS SECTION (BOTTOM) -->
+        <section id="training" class="content-section tools-section">
+            <div class="section-header">
+                <span class="section-tag">Specialized Eye Training Suite</span>
+                <h2>Interactive Muscle &amp; Coordination Exercises</h2>
+                <p class="section-desc">
+                    Select any exercise below to open the distraction-free full-stage trainer with live pacing, timer, and auto-adjusted illumination.
+                </p>
+            </div>
+
+            <div class="progress-bar-card">
+                <div class="progress-stats">
+                    <span>Sessions Completed: <strong id="stat-sessions">0</strong></span>
+                    <span>Total Minutes: <strong id="stat-minutes">0</strong></span>
+                    <span>Last Exercise: <strong id="stat-last">None yet</strong></span>
+                    <button id="rest-timer-btn" class="btn-chip" type="button" title="Start a 20-minute screen break reminder (local only)">20-20-20 Break Timer: Off</button>
+                </div>
+                <button id="reset-progress-btn" class="btn-text" type="button">Reset Local Log</button>
+            </div>
+
+            <div class="training-grid">
+                <article class="tool-card accent-cyan">
+                    <div class="tool-icon">◎</div>
+                    <h3>Convergence Training</h3>
+                    <p>Slowly guides both eyes inward as a glowing depth target approaches and recedes, training medial rectus coordination.</p>
+                    <div class="tool-meta"><span>Near Focus</span><span>60s &bull; Auto Warmth</span></div>
+                    <button class="btn btn-primary exercise-launch" data-exercise="convergence" type="button">Start Convergence</button>
+                </article>
+
+                <article class="tool-card accent-teal">
+                    <div class="tool-icon">◉</div>
+                    <h3>Divergence Training</h3>
+                    <p>Gently relaxes eyes outward using expanding horizon rings to counter screen-induced near-focus spasm and eye strain.</p>
+                    <div class="tool-meta"><span>Distance Relax</span><span>60s &bull; Low Glare</span></div>
+                    <button class="btn btn-primary exercise-launch" data-exercise="divergence" type="button">Start Divergence</button>
+                </article>
+
+                <article class="tool-card accent-violet">
+                    <div class="tool-icon">∞</div>
+                    <h3>Smooth Pursuit Tracking</h3>
+                    <p>Follow a luminous orb along a smooth figure-8, horizontal, vertical, or circular path to refine continuous tracking.</p>
+                    <div class="tool-meta"><span>All Directions</span><span>60s &bull; Balanced</span></div>
+                    <button class="btn btn-primary exercise-launch" data-exercise="pursuit" type="button">Start Pursuit</button>
+                </article>
+
+                <article class="tool-card accent-amber">
+                    <div class="tool-icon">✦</div>
+                    <h3>Saccadic Gaze Jumps</h3>
+                    <p>Shift gaze crisply between high-contrast target points appearing around the visual field without moving your head.</p>
+                    <div class="tool-meta"><span>Reflex &amp; Aim</span><span>45s &bull; High Contrast</span></div>
+                    <button class="btn btn-primary exercise-launch" data-exercise="saccades" type="button">Start Saccades</button>
+                </article>
+
+                <article class="tool-card accent-emerald">
+                    <div class="tool-icon">⇄</div>
+                    <h3>Focus Flexibility</h3>
+                    <p>Alternate clearly between near-detail rings and distant-cue patterns to exercise accommodative lens facility.</p>
+                    <div class="tool-meta"><span>Near ↔ Far</span><span>60s &bull; Warm</span></div>
+                    <button class="btn btn-primary exercise-launch" data-exercise="flexibility" type="button">Start Flexibility</button>
+                </article>
+
+                <article class="tool-card accent-rose">
+                    <div class="tool-icon">◐</div>
+                    <h3>Binocular Alignment Cue</h3>
+                    <p>Optional dichoptic (Red/Cyan) alignment rings that let you check and gently fuse dual targets together into one centered image.</p>
+                    <div class="tool-meta"><span>Fusion Practice</span><span>60s &bull; Balanced</span></div>
+                    <button class="btn btn-primary exercise-launch" data-exercise="fusion" type="button">Start Alignment</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- DIGITAL VISION TESTER & OFFLINE ANALYZER -->
+        <section id="diagnostics" class="content-section tools-section">
+            <div class="section-header">
+                <span class="section-tag">Digital Diagnostics &amp; Problem Identifier</span>
+                <h2>Offline Vision Tester &amp; Analyzer</h2>
+                <p class="section-desc">
+                    Complete any or all of the four interactive checks below. EyeTrain's local rule-based diagnostic engine analyzes your observations offline and suggests next steps.
+                </p>
+            </div>
+
+            <div class="diagnostic-tabs" role="tablist">
+                <button class="diag-tab active" data-tab="acuity" role="tab" type="button">1. Acuity (Tumbling E)</button>
+                <button class="diag-tab" data-tab="contrast" role="tab" type="button">2. Contrast Check</button>
+                <button class="diag-tab" data-tab="color" role="tab" type="button">3. Color Plates</button>
+                <button class="diag-tab" data-tab="astigmatism" role="tab" type="button">4. Astigmatism &amp; Symptoms</button>
+                <button class="diag-tab" data-tab="report" role="tab" type="button">5. Analysis Report</button>
+            </div>
+
+            <div class="diagnostic-panel glass-card">
+                <!-- TAB 1: Acuity -->
+                <div class="diag-pane active" id="pane-acuity">
+                    <div class="pane-head">
+                        <h3>Tumbling E Visual Acuity Check</h3>
+                        <p>Cover one eye at a time or test both together. Select which direction the <strong>E</strong> opens.</p>
+                    </div>
+                    <div class="acuity-stage">
+                        <div id="acuity-level-label" class="stage-meta">Step 1 of 6 &bull; Est. 20/100</div>
+                        <div id="tumbling-e" class="tumbling-e" aria-label="Tumbling E symbol">E</div>
+                    </div>
+                    <div class="direction-pad">
+                        <button class="btn btn-secondary acuity-choice" data-dir="up" type="button">↑ Up</button>
+                        <button class="btn btn-secondary acuity-choice" data-dir="left" type="button">← Left</button>
+                        <button class="btn btn-secondary acuity-choice" data-dir="down" type="button">↓ Down</button>
+                        <button class="btn btn-secondary acuity-choice" data-dir="right" type="button">→ Right</button>
+                    </div>
+                    <div class="pane-footer">
+                        <span id="acuity-status">Result: Not completed yet (Tip: Arrow keys work too)</span>
+                        <button id="acuity-restart-btn" class="btn-text" type="button">Restart Acuity Check</button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Contrast -->
+                <div class="diag-pane" id="pane-contrast">
+                    <div class="pane-head">
+                        <h3>Low-Contrast Letter Discrimination</h3>
+                        <p>Pick the faint letter shown inside the circle. Contrast decreases each step.</p>
+                    </div>
+                    <div class="contrast-stage">
+                        <div id="contrast-level-label" class="stage-meta">Step 1 of 5 &bull; Contrast 60%</div>
+                        <div class="contrast-circle">
+                            <span id="contrast-letter">H</span>
+                        </div>
+                    </div>
+                    <div id="contrast-choices" class="direction-pad"></div>
+                    <div class="pane-footer">
+                        <span id="contrast-status">Result: Not completed yet</span>
+                        <button id="contrast-restart-btn" class="btn-text" type="button">Restart Contrast Check</button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Color -->
+                <div class="diag-pane" id="pane-color">
+                    <div class="pane-head">
+                        <h3>Color Vision Screening</h3>
+                        <p>Identify the subtle colored number formed by the dot matrix below.</p>
+                    </div>
+                    <div class="color-stage">
+                        <div id="color-level-label" class="stage-meta">Plate 1 of 3</div>
+                        <canvas id="color-plate-canvas" width="220" height="220"></canvas>
+                    </div>
+                    <div id="color-choices" class="direction-pad"></div>
+                    <div class="pane-footer">
+                        <span id="color-status">Result: Not completed yet</span>
+                        <button id="color-restart-btn" class="btn-text" type="button">Restart Color Plates</button>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Astigmatism & Symptoms -->
+                <div class="diag-pane" id="pane-astigmatism">
+                    <div class="pane-head">
+                        <h3>Astigmatism Dial &amp; Visual Symptoms</h3>
+                        <p>Look at the center dot. Do all radiating lines look equally sharp and dark?</p>
+                    </div>
+                    <div class="astig-layout">
+                        <canvas id="astigmatism-canvas" width="220" height="220"></canvas>
+                        <div class="symptom-form">
+                            <label class="field-label">Do any dial lines appear darker/sharper than others?</label>
+                            <select id="astig-answer" class="input-select">
+                                <option value="equal">All lines look roughly equal</option>
+                                <option value="uneven">Some angles look noticeably darker or sharper</option>
+                                <option value="blurry">All lines look somewhat blurry</option>
+                            </select>
+
+                            <label class="field-label">Primary distance difficulty:</label>
+                            <select id="distance-symptom" class="input-select">
+                                <option value="none">Clear at both near and far</option>
+                                <option value="far">Blurry at far distances (difficulty reading signs)</option>
+                                <option value="near">Blurry or straining up close (reading/phone)</option>
+                                <option value="both">Both near and far feel strained</option>
+                            </select>
+
+                            <label class="field-label">Binocular / alignment symptoms (check any that apply):</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" value="drift" class="sym-check"> One eye drifts when tired or looking at targets</label>
+                                <label><input type="checkbox" value="double" class="sym-check"> Occasional double vision (diplopia)</label>
+                                <label><input type="checkbox" value="headache" class="sym-check"> Headaches / eye fatigue after reading</label>
+                                <label><input type="checkbox" value="skipping" class="sym-check"> Skipping lines when reading</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pane-footer">
+                        <span>Ready? Generate your local offline analysis.</span>
+                        <button id="generate-report-btn" class="btn btn-primary" type="button">Analyze Observations</button>
+                    </div>
+                </div>
+
+                <!-- TAB 5: Report -->
+                <div class="diag-pane" id="pane-report">
+                    <div class="pane-head">
+                        <h3>Local Diagnostic Summary</h3>
+                        <p>Generated 100% offline by EyeTrain's local rule-based screening engine. Zero data leaves your computer.</p>
+                    </div>
+                    <div class="report-metrics">
+                        <div class="report-pill"><span>Acuity</span><strong id="rep-acuity">Not tested</strong></div>
+                        <div class="report-pill"><span>Contrast</span><strong id="rep-contrast">Not tested</strong></div>
+                        <div class="report-pill"><span>Color</span><strong id="rep-color">Not tested</strong></div>
+                        <div class="report-pill"><span>Astigmatism</span><strong id="rep-astig">Equal</strong></div>
+                    </div>
+                    <div id="report-output" class="report-output">
+                        <p>Complete one or more checks above and click <strong>Analyze Observations</strong> to see your tailored local guidance and recommended exercises.</p>
+                    </div>
+                    <div class="pane-footer">
+                        <span class="muted">Educational screening only — consult an optometrist for confirmation.</span>
+                        <div class="footer-btn-group">
+                            <button id="export-report-btn" class="btn btn-secondary" type="button">Download Summary (.txt)</button>
+                            <button id="reanalyze-btn" class="btn btn-secondary" type="button">Refresh Analysis</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer-section">
+            <div class="footer-inner">
+                <div>
+                    <strong class="footer-brand">EyeTrain</strong>
+                    <p>Built By - <strong>Jishan Ahmed ( A.k.a Aaron / Lyren )</strong>. Free, offline-first, and open source for everyone improving their visual comfort and coordination.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#top">Back to Top</a>
+                    <a href="#training">Exercises</a>
+                    <a href="#diagnostics">Vision Tester</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- FULL-STAGE EXERCISE MODAL -->
+    <div id="exercise-modal" class="exercise-modal" hidden aria-modal="true" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-topbar">
+            <div>
+                <h2 id="modal-title">Exercise</h2>
+                <p id="modal-instruction">Follow the glowing target smoothly with both eyes.</p>
+            </div>
+            <div class="modal-controls">
+                <select id="pursuit-pattern" class="lighting-select" hidden aria-label="Pursuit Path Pattern">
+                    <option value="figure8">Path: Figure-8</option>
+                    <option value="horizontal">Path: Horizontal</option>
+                    <option value="vertical">Path: Vertical</option>
+                    <option value="circle">Path: Circle</option>
+                </select>
+                <label class="speed-control">
+                    <span>Speed</span>
+                    <input id="exercise-speed" type="range" min="0.5" max="2.0" step="0.1" value="1.0">
+                </label>
+                <span id="modal-timer" class="modal-timer">01:00</span>
+                <button id="modal-pause-btn" class="btn btn-secondary" type="button">Pause</button>
+                <button id="modal-close-btn" class="btn btn-primary" type="button">Finish &amp; Exit</button>
+            </div>
+        </div>
+        <div class="modal-progress-track"><div id="modal-progress-fill"></div></div>
+        <canvas id="exercise-canvas"></canvas>
+        <div id="modal-complete-banner" class="modal-complete-banner" hidden>
+            <h3>Session Complete</h3>
+            <p>Nice work! Rest your eyes for a few seconds and blink softly.</p>
+            <div class="footer-btn-group">
+                <button id="modal-repeat-btn" class="btn btn-secondary" type="button">Repeat Session</button>
+                <button id="modal-done-btn" class="btn btn-primary" type="button">Done</button>
+            </div>
+        </div>
+        <div class="modal-footer-tip" id="modal-tip">Tip: Keep your head still and let your eyes do the tracking. Blink naturally.</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
